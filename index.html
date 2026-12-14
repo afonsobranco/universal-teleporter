@@ -11,13 +11,13 @@
   --glass:rgba(255,255,255,.74);--gb:rgba(255,255,255,.56);
   --ss:0 2px 20px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
   --sm:0 8px 40px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.05);
-  --fs:clamp(28px,5.1vw,64px);--r:18px;--ghost:rgba(0,0,0,.38)
+  --fs:clamp(28px,5.1vw,64px);--r:18px;--ghost:rgba(0,0,0,.5)
 }
 [data-theme=dark]{
   --bg:#0D0D0F;--text:#F5F5F7;--sub:#98989D;--sep:rgba(255,255,255,.08);
   --glass:rgba(26,26,28,.82);--gb:rgba(255,255,255,.10);
   --ss:0 2px 20px rgba(0,0,0,.35),0 1px 4px rgba(0,0,0,.25);
-  --sm:0 8px 40px rgba(0,0,0,.48),0 2px 8px rgba(0,0,0,.32);--ghost:rgba(255,255,255,.32)
+  --sm:0 8px 40px rgba(0,0,0,.48),0 2px 8px rgba(0,0,0,.32);--ghost:rgba(255,255,255,.5)
 }
 html,body{width:100%;height:100%;background:var(--bg);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;transition:background .3s}
 body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;transition:background .3s;}
@@ -31,7 +31,7 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 #app{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden}
 .topbar{width:100%;max-width:880px;display:flex;align-items:center;gap:8px;padding-top:clamp(12px,2vh,24px);flex-shrink:0}
 .logo{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--sub);text-transform:uppercase;flex:1}
-.ib{width:30px;height:30px;border-radius:50%;border:none;background:rgba(128,128,128,.1);color:var(--sub);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;font-family:var(--font);flex-shrink:0}
+.ib{position:relative;width:30px;height:30px;border-radius:50%;border:none;background:rgba(128,128,128,.1);color:var(--sub);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;font-family:var(--font);flex-shrink:0}
 .ib:hover{background:rgba(128,128,128,.18);color:var(--text)}
 .hub{height:36px;min-width:36px;padding:0 12px 0 10px;border-radius:18px;background:rgba(128,128,128,.1);color:var(--sub);font:600 12px/1 var(--font);display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex-shrink:0;transition:background .15s,color .15s}
 .hub:hover{background:rgba(128,128,128,.18);color:var(--text)}
@@ -39,7 +39,7 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 .hub svg{width:16px;height:16px;flex-shrink:0}
 #cbadge{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s}
 #cbadge.vis{opacity:1;transform:translateY(0)}
-#sbar{width:100%;max-width:880px;font-size:10px;color:var(--sub);height:15px;margin-top:4px;flex-shrink:0;display:flex;align-items:center;gap:16px;opacity:.65}
+#sbar{width:100%;max-width:880px;font-size:10px;color:var(--sub);height:15px;margin-top:4px;flex-shrink:0;display:flex;align-items:center;gap:16px;opacity:.85}
 .sdot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:middle}
 .sl{background:#34C759}.so{background:#FF9500}.sg{background:var(--sub);animation:bl 1.2s infinite}
 @keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
@@ -56,9 +56,10 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 .uln{height:1px;background:var(--sep);margin-top:12px;position:relative;overflow:hidden}
 .uln::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,#007AFF,#00C7BE);transition:left .55s cubic-bezier(.25,1,.5,1)}
 .uln.on::after{left:0}
-#hint{margin-top:8px;font-size:12px;font-weight:400;letter-spacing:.01em;color:var(--sub);min-height:15px;transition:color .2s}
-.kbh{font-size:10px;color:rgba(128,128,128,.33);margin-top:5px;letter-spacing:.02em}
-.kbh kbd{display:inline-block;padding:1px 5px;background:rgba(128,128,128,.1);border-radius:4px;font-family:var(--font);font-size:9px}
+#hint{margin-top:8px;font-size:13px;font-weight:400;letter-spacing:.01em;color:var(--sub);min-height:15px;transition:color .2s}
+.kbh{font-size:11px;color:var(--sub);margin-top:5px;letter-spacing:.02em}
+.kbh kbd{display:inline-block;padding:1px 5px;background:rgba(128,128,128,.1);border-radius:4px;font-family:var(--font);font-size:10px}
+@media(hover:none){.kbh{display:none}}
 #sg{width:100%;max-width:880px;display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;flex-shrink:0}
 .sc{background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--gb);border-radius:var(--r);padding:14px 16px 16px;cursor:pointer;box-shadow:var(--ss);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;animation:fu .3s cubic-bezier(.34,1.56,.64,1) both}
 .sc:nth-child(2){animation-delay:.05s}.sc:nth-child(3){animation-delay:.1s}
@@ -77,7 +78,7 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 #cw{display:none;padding:8px 18px;border-bottom:1px solid var(--sep);background:rgba(128,128,128,.04)}
 #ci{width:100%;font-size:clamp(14px,1.8vw,20px);font-weight:300;letter-spacing:-.02em;color:var(--text);background:transparent;border:none;outline:none;caret-color:#5856D6;font-family:var(--font)}
 #ci::placeholder{color:rgba(128,128,128,.28);font-weight:300}
-#rrows{padding:3px 0;max-height:clamp(180px,38vh,360px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--sep) transparent}
+#rrows{padding:3px 0;max-height:clamp(180px,52vh,520px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--sep) transparent}
 #rrows::-webkit-scrollbar{width:3px}#rrows::-webkit-scrollbar-thumb{background:var(--sep);border-radius:4px}
 .rsrc{display:flex;align-items:baseline;padding:10px 18px 7px;border-bottom:1px solid var(--sep);margin-bottom:3px;gap:6px;flex-wrap:wrap}
 .rsrcv{font-size:clamp(16px,2.1vw,24px);font-weight:200;letter-spacing:-.025em;color:var(--text)}
@@ -87,7 +88,7 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 .rngl{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
 .rngr{display:flex;gap:18px;font-size:clamp(13px,1.7vw,18px);font-weight:300;color:var(--text);flex-wrap:wrap}
 .rngi{display:flex;flex-direction:column;gap:1px}
-.rngs{font-size:9px;color:rgba(128,128,128,.5)}
+.rngs{font-size:10px;color:var(--sub)}
 .rr{display:flex;align-items:center;padding:8px 18px;transition:background .12s;cursor:default;gap:3px}
 .rr:hover{background:rgba(128,128,128,.04)}.rr.hl{background:rgba(0,122,255,.05)}.rr.pr{background:rgba(255,149,0,.04)}
 .rpn{width:20px;height:20px;border-radius:5px;border:none;background:transparent;color:rgba(128,128,128,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:color .15s;flex-shrink:0}
@@ -95,14 +96,14 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
 .rlbl{flex:1;font-size:12px;font-weight:400;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .rcmp{font-size:12px;font-weight:300;color:rgba(128,128,128,.5);margin-left:8px;white-space:nowrap;flex-shrink:0}
 .rval{font-size:15px;font-weight:300;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
-.rfrac{font-size:9px;color:rgba(128,128,128,.48);font-style:italic;margin-left:3px;white-space:nowrap}
+.rfrac{font-size:10px;color:var(--sub);font-style:italic;margin-left:3px;white-space:nowrap}
 .rsym{font-size:10px;font-weight:500;color:var(--sub);min-width:30px;text-align:left;margin-left:5px;flex-shrink:0}
 .racts{display:flex;gap:2px;opacity:0;transition:opacity .15s;flex-shrink:0;margin-left:3px}
 .rr:hover .racts{opacity:1}
 .ra{width:22px;height:22px;border-radius:5px;border:none;background:transparent;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s;font-size:12px;font-family:var(--font)}
 .ra:hover{background:rgba(128,128,128,.12);color:var(--text)}.ra.ok{color:#34C759!important;background:rgba(52,199,89,.12)!important}
 .rdiv{height:1px;background:var(--sep);margin:2px 18px}
-.fnote{font-size:10px;color:var(--sub);padding:4px 18px 8px;opacity:.6}
+.fnote{font-size:11px;color:var(--sub);padding:4px 18px 8px;opacity:.85}
 .ew{position:relative}
 #em{display:none;position:absolute;right:0;top:calc(100% + 5px);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--gb);border-radius:12px;box-shadow:var(--sm);padding:4px;min-width:148px;z-index:60;animation:fu .15s ease both}
 #em.vis{display:block}
@@ -168,6 +169,9 @@ body{padding:10vh 10vw!important;width:100%;height:100%;background:var(--bg);fon
   .ib{width:24px;height:24px;font-size:11px}
   #fmtbtn{display:none}
 }
+.ib::after{content:'';position:absolute;inset:-7px}
+@media(max-width:420px){.ib::after{inset:-9px}}
+@media(max-width:380px){.ib::after{inset:-10px}}
 .rr.nav-focus{background:rgba(0,122,255,.09)!important;outline:none}
 
 .ib.fmt-on{background:rgba(0,122,255,.12)!important;color:#007AFF!important}
@@ -442,18 +446,30 @@ function convert(val,from,to){
 }
 
 // ── FORMATTING ───────────────────────────────────────────
-function fmt(n){
-  if(n===null||n===undefined||isNaN(n))return'—';
-  const a=Math.abs(n);if(a===0)return'0';
-  if(a>=1e15||(a>0&&a<1e-8))return n.toExponential(3);
-  const d=a>=100000?1:a>=10000?2:a>=1000?3:a>=100?4:a>=10?5:5;
-  const s=n.toFixed(d).replace(/\.?0+$/,'');
-  const[i,dec]=s.split('.');
-  const ic=i.replace(/\B(?=(\d{3})+(?!\d))/g,',');
-  const us=dec?ic+'.'+dec:ic;
-  if(!ST?.euFormat)return us;
-  return us.replace(/,/g,'§').replace(/\./g,',').replace(/§/g,'.');
+// Numbers follow the page language: Portuguese uses a comma for decimals and a (narrow) space
+// for thousands, English a dot and a comma. The EU/US button overrides it and is remembered.
+function numLocale(){
+  if(ST?.euFormat===true)return'pt-PT';
+  if(ST?.euFormat===false)return'en-US';
+  return(typeof voiceLang!=='undefined'&&voiceLang==='en')?'en-US':'pt-PT';
 }
+const _nf={};
+function nf(loc,min,max){const k=loc+min+'/'+max;return _nf[k]||(_nf[k]=new Intl.NumberFormat(loc,{minimumFractionDigits:min,maximumFractionDigits:max}));}
+// money: always 2 decimals (up to 4 significant digits when the amount is below 0.01)
+function fmt(n,money){
+  if(n===null||n===undefined||isNaN(n))return'—';
+  const a=Math.abs(n);if(a===0)return money?nf(numLocale(),2,2).format(0):'0';
+  if(a>=1e15||(a>0&&a<1e-8))return n.toExponential(3).replace('.',numLocale()==='pt-PT'?',':'.');
+  if(money&&a>=0.01)return nf(numLocale(),2,2).format(n);
+  const d=a>=100000?1:a>=10000?2:a>=1000?3:a>=100?4:a>=10?5:5;
+  return nf(numLocale(),0,d).format(n);
+}
+// Plain digits with a dot, no grouping: for CSV/JSON exports that other tools read
+function fmtRaw(n){
+  if(n===null||n===undefined||isNaN(n))return'';
+  return new Intl.NumberFormat('en-US',{useGrouping:false,maximumFractionDigits:8}).format(n);
+}
+const isMoney=k=>getCat(k)==='currency';
 function toFrac(n){
   if(!n||isNaN(n))return null;
   const w=Math.floor(n),d=n-w;if(d<.03)return null;
@@ -552,11 +568,12 @@ let _cur=null;
 function loadST(){
   try{const s=JSON.parse(localStorage.getItem('ut_st')||'{}');
     if(s.dark!==undefined)ST.dark=s.dark;
+    if(typeof s.euFormat==='boolean')ST.euFormat=s.euFormat;
     if(s.pins)ST.pins=s.pins;
     if(s.history)ST.history=s.history.slice(0,8);
     if(s.pinnedHist)ST.pinnedHist=s.pinnedHist.slice(0,5);}catch{}
 }
-function saveST(){try{localStorage.setItem('ut_st',JSON.stringify({dark:ST.dark,pins:ST.pins,history:ST.history,pinnedHist:ST.pinnedHist}));}catch{}}
+function saveST(){try{localStorage.setItem('ut_st',JSON.stringify({euFormat:ST.euFormat,dark:ST.dark,pins:ST.pins,history:ST.history,pinnedHist:ST.pinnedHist}));}catch{}}
 function getPins(cat){return ST.pins[cat]||[];}
 function togglePin(cat,key){const p=getPins(cat),i=p.indexOf(key);i>-1?p.splice(i,1):p.push(key);ST.pins[cat]=p;saveST();}
 
@@ -599,7 +616,7 @@ function showSugg(parsed){
     const res=convert(value,fromUnit,tk);
     const fr=fmtFrac(res,tk);
     const card=document.createElement('div');card.className='sc';card.style.borderColor=cat.color+'30';card.style.animationDelay=i*.05+'s';
-    card.innerHTML='<div class="scl" style="color:'+cat.color+'">'+tu.label+'</div><div class="scv">'+fmt(res)+'<span class="scs">'+tu.sym+'</span></div>'+(fr?'<div class="scf">'+fr+'</div>':'');
+    card.innerHTML='<div class="scl" style="color:'+cat.color+'">'+tu.label+'</div><div class="scv">'+fmt(res,isMoney(tk))+'<span class="scs">'+tu.sym+'</span></div>'+(fr?'<div class="scf">'+fr+'</div>':'');
     card.onclick=()=>{$inp.value=value+' '+fromUnit+' to '+tk;processInput(true);};
     $sg.appendChild(card);
   });
@@ -626,11 +643,11 @@ function buildRows(parsed,sort,cmpP){
   // Source row
   const src=document.createElement('div');src.className='rsrc';
   const f0=fmtFrac(value,fromUnit);
-  let srcH='<span class="rsrcv">'+fmt(value)+'</span><span class="rsrcu">'+fuData.label+' ('+fuData.sym+')</span>';
+  let srcH='<span class="rsrcv">'+fmt(value,isMoney(fromUnit))+'</span><span class="rsrcu">'+fuData.label+' ('+fuData.sym+')</span>';
   if(f0)srcH+='<span class="rsrcf">'+f0+'</span>';
   if(chainLabel)srcH+='<span class="rsrcu">= '+chainLabel+'</span>';
   if(formulaLabel)srcH+='<span class="rsrcu">= '+formulaLabel+'</span>';
-  if(cmpP){const cv=convert(cmpP.value,cmpP.fromUnit,fromUnit);if(cv!==null)srcH+='<span class="rsrcc">vs '+fmt(cv)+' '+fuData.sym+'</span>';}
+  if(cmpP){const cv=convert(cmpP.value,cmpP.fromUnit,fromUnit);if(cv!==null)srcH+='<span class="rsrcc">vs '+fmt(cv,isMoney(fromUnit))+' '+fuData.sym+'</span>';}
   src.innerHTML=srcH;$rrows.appendChild(src);
   // Other units — from display category
   let others=Object.entries(cat.units).filter(([k])=>k!==fromUnit);
@@ -643,14 +660,14 @@ function buildRows(parsed,sort,cmpP){
     const absVal=res===null?0:Math.abs(res);
     const row=document.createElement('div');row.className='rr'+(isHL?' hl':'')+(isPinned?' pr':'');
     row.dataset.absval=absVal;
-    const cv=fmt(res)+' '+unit.sym,qd=fmt(value)+' '+fuData.sym+' = '+cv;
+    const money=isMoney(key),cv=fmt(res,money)+' '+unit.sym,qd=fmt(value,isMoney(fromUnit))+' '+fuData.sym+' = '+cv;
     // Sparkline for crypto units
     const spark=(dCat==='crypto'&&unit.spark)?renderSpark(unit.spark,CAT.crypto.color):'';
     const ch24=unit.ch24;
-    const chHtml=ch24!==undefined?'<span class="'+(ch24>=0?'spark-up':'spark-dn')+'" style="font-size:9px;margin-right:3px">'+(ch24>=0?'+':'')+ch24.toFixed(1)+'%</span>':'';
+    const chHtml=ch24!==undefined?'<span class="'+(ch24>=0?'spark-up':'spark-dn')+'" style="font-size:9px;margin-right:3px">'+(ch24>=0?'+':'')+nf(numLocale(),1,1).format(ch24)+'%</span>':'';
     let cmpH='';
-    if(cmpP){const cv2=convert(cmpP.value,cmpP.fromUnit,key);if(cv2!==null)cmpH='<span class="rcmp">vs '+fmt(cv2)+'</span>';}
-    row.innerHTML='<button class="rpn'+(isPinned?' pon':'')+'" data-key="'+key+'" title="'+(isPinned?tr('tUnpin'):tr('tPin'))+'">'+(isPinned?'★':'☆')+'</button><span class="rlbl">'+unit.label+'</span>'+chHtml+spark+cmpH+'<span class="rval">'+fmt(res)+'</span>'+(fr?'<span class="rfrac">'+fr+'</span>':'')+'<span class="rsym">'+unit.sym+'</span><div class="racts"><button class="ra" data-v="'+cv+'" title="'+tr('tCopy')+'">'+CSVGs+'</button><button class="ra raqr" data-q="'+qd+'" title="'+tr('tQR')+'">▦</button></div>';
+    if(cmpP){const cv2=convert(cmpP.value,cmpP.fromUnit,key);if(cv2!==null)cmpH='<span class="rcmp">vs '+fmt(cv2,money)+'</span>';}
+    row.innerHTML='<button class="rpn'+(isPinned?' pon':'')+'" data-key="'+key+'" title="'+(isPinned?tr('tUnpin'):tr('tPin'))+'">'+(isPinned?'★':'☆')+'</button><span class="rlbl">'+unit.label+'</span>'+chHtml+spark+cmpH+'<span class="rval">'+fmt(res,money)+'</span>'+(fr?'<span class="rfrac">'+fr+'</span>':'')+'<span class="rsym">'+unit.sym+'</span><div class="racts"><button class="ra" data-v="'+cv+'" title="'+tr('tCopy')+'">'+CSVGs+'</button><button class="ra raqr" data-q="'+qd+'" title="'+tr('tQR')+'">▦</button></div>';
     $rrows.appendChild(row);
     if((sort==='default'||sort==='az')&&i===2&&others.length>3&&!pins.length){const dv=document.createElement('div');dv.className='rdiv';$rrows.appendChild(dv);}
   });
@@ -710,11 +727,11 @@ function exportResults(fmt_){
   const cat=CAT[dCat];const fromCat=CAT[category];
   const fuData=fromCat.units[fromUnit]||{label:fromUnit.toUpperCase(),sym:fromUnit.toUpperCase()};
   const others=Object.entries(cat.units).filter(([k])=>k!==fromUnit);
-  const rows=others.map(([k,u])=>[u.label,fmt(convert(value,fromUnit,k)),u.sym]);
+  const rows=others.map(([k,u])=>[u.label,fmtRaw(convert(value,fromUnit,k)),u.sym]);
   let text='';
-  if(fmt_==='md'){text='| Unit | Value | Symbol |\n|---|---|---|\n| '+fuData.label+' | '+fmt(value)+' | '+fuData.sym+' |\n';rows.forEach(([l,v,s])=>text+='| '+l+' | '+v+' | '+s+' |\n');}
-  else if(fmt_==='csv'){text='Unit,Value,Symbol\n'+fuData.label+','+fmt(value)+','+fuData.sym+'\n';rows.forEach(([l,v,s])=>text+=l+','+v+','+s+'\n');}
-  else{const obj={from:{unit:fuData.label,symbol:fuData.sym,value:fmt(value)},conversions:{}};rows.forEach(([l,v,s])=>obj.conversions[l]={value:v,symbol:s});text=JSON.stringify(obj,null,2);}
+  if(fmt_==='md'){text='| Unit | Value | Symbol |\n|---|---|---|\n| '+fuData.label+' | '+fmtRaw(value)+' | '+fuData.sym+' |\n';rows.forEach(([l,v,s])=>text+='| '+l+' | '+v+' | '+s+' |\n');}
+  else if(fmt_==='csv'){text='Unit,Value,Symbol\n'+fuData.label+','+fmtRaw(value)+','+fuData.sym+'\n';rows.forEach(([l,v,s])=>text+=l+','+v+','+s+'\n');}
+  else{const obj={from:{unit:fuData.label,symbol:fuData.sym,value:fmtRaw(value)},conversions:{}};rows.forEach(([l,v,s])=>obj.conversions[l]={value:v,symbol:s});text=JSON.stringify(obj,null,2);}
   navigator.clipboard.writeText(text).catch(()=>{});
   toast(tr('copiedRows',fmt_.toUpperCase(),rows.length+1));
   $em.classList.remove('vis');
@@ -754,6 +771,8 @@ function cyclePH(){
 // ── MAIN PROCESS ─────────────────────────────────────────
 function processInput(autoExpand=false){
   const raw=$inp.value;
+  // A new query makes the open results card (and its compare panel) out of date
+  if(!autoExpand&&ST.cardOpen)closeCard();
   if(!raw.trim()){clearGhost();clearBadge();hideSugg();hideAmbig();if(ST.cardOpen){$rc.style.display='none';ST.cardOpen=false;$iz.classList.remove('cond');}$ul.classList.remove('on');setHint('');ST.parsed=null;return;}
   const parsed=parseInput(raw);ST.parsed=parsed;
   if(!parsed){clearGhost();clearBadge();hideSugg();hideAmbig();$ul.classList.add('on');setHint(tr('hintTry'));return;}
@@ -764,18 +783,18 @@ function processInput(autoExpand=false){
   if(toUnit){
     const res=convert(value,fromUnit,toUnit);const fr=fmtFrac(res,toUnit);
     const toSym=CAT[getCat(toUnit)]?.units[toUnit]?.sym||toUnit.toUpperCase();
-    setGhost(raw,' = '+fmt(res)+' '+toSym+(fr?' '+fr:''));
+    setGhost(raw,' = '+fmt(res,isMoney(toUnit))+' '+toSym+(fr?' '+fr:''));
     const dCat=parsed.displayCat||category;
-    setHint(tr('hintAll',CAT[dCat].label.toLowerCase()),CAT[dCat].color+'BB');
+    setHint(tr('hintAll',CAT[dCat].label.toLowerCase()));
     if(!ST.cardOpen)hideSugg();
   } else if(type==='range'){
     const sk=(cat.sugg?.[fromUnit])||Object.keys(cat.units).filter(k=>k!==fromUnit);
-    if(sk[0]){const r1=convert(parsed.v1,fromUnit,sk[0]),r2=convert(parsed.v2,fromUnit,sk[0]);const s0sym=(cat.units[sk[0]]||CAT[getCat(sk[0])]?.units[sk[0]])?.sym||sk[0];setGhost(raw,' → '+fmt(r1)+'–'+fmt(r2)+' '+s0sym);}
+    if(sk[0]){const r1=convert(parsed.v1,fromUnit,sk[0]),r2=convert(parsed.v2,fromUnit,sk[0]);const s0sym=(cat.units[sk[0]]||CAT[getCat(sk[0])]?.units[sk[0]])?.sym||sk[0];setGhost(raw,' → '+fmt(r1,isMoney(sk[0]))+'–'+fmt(r2,isMoney(sk[0]))+' '+s0sym);}
     setHint(tr('hintRange'));
     if(!ST.cardOpen)showSugg({value:parsed.v1,fromUnit,category,type:'standard'});
   } else {
     const sk=(cat.sugg?.[fromUnit])||Object.keys(cat.units).filter(k=>k!==fromUnit);
-    if(sk[0]){const r=convert(value,fromUnit,sk[0]);const fr=fmtFrac(r,sk[0]);const s0sym=(cat.units[sk[0]]||CAT[getCat(sk[0])]?.units[sk[0]])?.sym||sk[0];setGhost(raw,' → '+fmt(r)+' '+s0sym+(fr?' '+fr:''));}
+    if(sk[0]){const r=convert(value,fromUnit,sk[0]);const fr=fmtFrac(r,sk[0]);const s0sym=(cat.units[sk[0]]||CAT[getCat(sk[0])]?.units[sk[0]])?.sym||sk[0];setGhost(raw,' → '+fmt(r,isMoney(sk[0]))+' '+s0sym+(fr?' '+fr:''));}
     setHint(parsed.isReverse?tr('hintReverse',cat.units[fromUnit].label):tr('hintExpand'));
     if(!ST.cardOpen)showSugg(parsed);
   }
@@ -859,8 +878,9 @@ function loadHash(){try{const h=decodeURIComponent(location.hash.slice(1));if(h)
 
 // Number format toggle (US ↔ EU)
 const $fmtbtn=document.getElementById('fmtbtn');
+function syncFmtBtn(){const eu=numLocale()==='pt-PT';$fmtbtn.classList.toggle('fmt-on',eu);$fmtbtn.textContent=eu?'EU':'US';}
 function toggleFormat(){
-  ST.euFormat=!ST.euFormat;$fmtbtn.classList.toggle('fmt-on',ST.euFormat);
+  ST.euFormat=numLocale()!=='pt-PT';syncFmtBtn();
   saveST();if(ST.cardOpen&&_cur)buildRows(_cur,ST.sort,ST.compareParsed);
 }
 
@@ -928,7 +948,7 @@ function renderPortfolio(){
   rowsEl.innerHTML=holdings.map(h=>{
     const ch=h.unit.ch24||0;const chCls=ch>=0?'spark-up':'spark-dn';
     const spark=renderSpark(h.unit.spark||[],ch>=0?'#34C759':'#FF3B30');
-    return'<div class="pfrow"><span class="pfsym">'+h.amount+' '+h.unit.sym+'</span>'+spark+'<span class="'+chCls+'" style="font-size:10px">'+(ch>=0?'+':'')+ch.toFixed(1)+'%</span><span class="pfval">$'+fmt(h.val)+'</span></div>';
+    return'<div class="pfrow"><span class="pfsym">'+h.amount+' '+h.unit.sym+'</span>'+spark+'<span class="'+chCls+'" style="font-size:10px">'+(ch>=0?'+':'')+nf(numLocale(),1,1).format(ch)+'%</span><span class="pfval">$'+fmt(h.val)+'</span></div>';
   }).join('');
 }
 
@@ -1256,7 +1276,7 @@ window.addEventListener('resize',()=>{if(!$inp.value)fitInput();});
 // ── INIT ─────────────────────────────────────────────────
 loadST();
 applyLang();
-applyTheme(ST.dark);
+applyTheme(ST.dark);syncFmtBtn();
 loadAlerts();
 renderHistory();
 updateSbar();
